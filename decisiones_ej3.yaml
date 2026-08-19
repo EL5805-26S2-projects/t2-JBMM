@@ -1,0 +1,14 @@
+# decisiones_ej3.yaml — Ejercicio 3
+# Completar antes de la entrega.
+# No cambiar los nombres de las claves.
+
+escala_psicoacustica:
+  nombre: null
+  formula: >
+    Describa la función de conversión utilizada.
+  referencia_bibliografica: >
+    Indique la fuente consultada.
+
+continuidad_fase:
+  metodo: >
+    Explique cómo garantizó la continuidad de fase.

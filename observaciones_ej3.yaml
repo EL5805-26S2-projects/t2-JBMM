@@ -1,0 +1,16 @@
+# observaciones_ej3.yaml — Ejercicio 3
+# Completar DESPUÉS de escuchar los chirps generados.
+# No cambiar los nombres de las claves.
+
+chirp_triangular:
+  descripcion: >
+    Describa lo que escuchó.
+
+chirp_perceptualmente_lineal:
+  descripcion: >
+    Describa lo que escuchó.
+
+comparacion:
+  diferencia_principal: >
+    Describa la diferencia perceptual entre los dos chirps y explique
+    a qué la atribuye.

@@ -1,0 +1,23 @@
+# observaciones_ej1.yaml — Ejercicio 1
+# Completar DESPUÉS de escuchar las señales generadas.
+# No cambiar los nombres de las claves.
+
+s1:
+  altura_percibida_hz: null
+  periodo_medido_ms: null
+s2:
+  altura_percibida_hz: null
+  periodo_medido_ms: null
+s3:
+  altura_percibida_hz: null
+  periodo_medido_ms: null
+s4:
+  altura_percibida_hz: null
+  periodo_medido_ms: null
+s5:
+  altura_percibida_hz: null
+  periodo_medido_ms: null
+
+conclusion: >
+  Describa en una a tres oraciones qué observó sobre la relación entre
+  las señales y la altura percibida.

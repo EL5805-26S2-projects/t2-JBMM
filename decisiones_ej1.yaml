@@ -1,0 +1,15 @@
+# decisiones_ej1.yaml — Ejercicio 1
+# Completar antes de la entrega.
+# No cambiar los nombres de las claves.
+
+k0:
+  valor_Nk_retornado: null
+  valor_osc_retornado: null
+  justificacion: >
+    Justifique su decisión.
+
+otras_decisiones:
+  - decision: >
+      Describa la decisión de diseño tomada.
+    criterio: >
+      Explique por qué tomó esa decisión.

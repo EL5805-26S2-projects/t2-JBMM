@@ -1,0 +1,26 @@
+# decisiones_ej2.yaml — Ejercicio 2
+# Completar antes de la entrega.
+# No cambiar los nombres de las claves.
+
+casos_borde:
+  F_igual_0:
+    Fp_retornada: null
+    justificacion: >
+      Justifique su decisión.
+  F_igual_Fs_sobre_2:
+    Fp_retornada: null
+    justificacion: >
+      Justifique su decisión.
+  F_igual_Fs:
+    Fp_retornada: null
+    justificacion: >
+      Justifique su decisión.
+  otros:
+    descripcion: >
+      Describa cualquier otro caso borde que haya identificado y cómo lo resolvió.
+
+frecuencia_con_alias:
+  metodo: >
+    Describa el método utilizado y por qué lo eligió.
+  caso_sin_solucion: >
+    Explique cómo detecta que no existe solución.

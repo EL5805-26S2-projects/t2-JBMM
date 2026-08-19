@@ -1,0 +1,34 @@
+# IA_MANIFEST.txt — Declaración de uso de herramientas de IA
+# Tarea 2 · EL5805 · II Semestre 2026
+# Instituto Tecnológico de Costa Rica · Escuela de Ingeniería Electrónica
+#
+# Completar según las reglas del programa del curso (sección 5).
+# Ver también el encabezado de atribución requerido en cada archivo .m
+# generado significativamente por IA.
+
+## Integrantes
+
+- Nombre A (carné):
+- Nombre B (carné):
+
+## Herramientas utilizadas
+
+| Herramienta | Versión/modelo | Propósito de uso |
+|-------------|----------------|-----------------|
+|             |                |                 |
+
+## Archivos generados significativamente por IA (>50% del contenido)
+
+| Archivo       | Herramienta | Quién guió | Qué se modificó manualmente |
+|---------------|-------------|------------|------------------------------|
+|               |             |            |                              |
+
+## Integración de cada integrante en el ciclo de desarrollo
+
+<!-- Describa brevemente cómo participó cada integrante: quién formuló
+     los prompts, quién revisó y validó el código generado, quién
+     ejecutó los tests, quién hizo las modificaciones finales, etc. -->
+
+Integrante A:
+
+Integrante B:
