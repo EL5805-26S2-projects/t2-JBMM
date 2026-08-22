@@ -6,12 +6,12 @@
 
 | Nombre | Carné |
 |--------|-------|
-|        |       |
-|        |       |
+|    Jose Bernardo Barquero Bonilla    |    2023150476   |
+|    Mariano Mora  Leon  |    2023066684   |
 
 ### Plataforma utilizada
 
-<!-- Indique MATLAB o GNU/Octave y la versión exacta -->
+Octave versión 10.3
 
 ### Instrucciones de ejecución
 
