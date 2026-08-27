@@ -7,9 +7,9 @@ function [Nk, oscilaciones] = analiza_armonico(k, N)
 %    Jose Bernardo Barquero Bonilla
 %    Mariano Mora Leon
 %
-%  Herramienta de IA generativa: <nombre y versión, p.ej. Claude Sonnet 4.6>
-%  Con guía de: <nombre del estudiante que dirigió el uso>
-%  Propósito: <qué se le pidió y qué se modificó manualmente>
+%  Herramienta de IA generativa: Gemini Notebook versión Gemini 3.5
+%  Con guía de: Jose Bernardo Barquero Bonilla
+%  Propósito: Se utilizó esta IA para el entendimiento de algunos fundamentos teóricos necesarios para la solución del requerimiento. Además de verificación de la sintáxis del código octave y leves mejoras en el código para legibilidad del mismo.
 %
 %  Si el archivo fue generado significativamente por IA (>50%%), incluya
 %  este encabezado tal como lo indica el programa del curso (sección 5).
@@ -48,6 +48,7 @@ function [Nk, oscilaciones] = analiza_armonico(k, N)
     return;
   endif
 
+  %Uso del máximo común divisor para la obtención de Nk y oscilaciones para obtener el menor entero positivo para ambos, esto para evitar redundancia
   mcd_val = gcd(k, N);
   Nk = N / mcd_val;
   oscilaciones = k / mcd_val;
