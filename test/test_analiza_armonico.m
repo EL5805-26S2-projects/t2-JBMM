@@ -1,3 +1,19 @@
+%  Instituto Tecnológico de Costa Rica
+%  Escuela de Ingeniería Electrónica
+%  EL5805 Procesamiento Digital de Señales — II Semestre 2026
+%
+%  Autores:
+%    Jose Bernardo Barquero Bonilla
+%    Mariano Mora Leon
+%
+%  Herramienta de IA generativa: Gemini 3.5
+%  Con guía de: Jose Bernardo Barquero Bonilla
+%  Propósito: Se utilizó esta IA para la generación del código de las pruebas, esto para el manejo de las rutas de los archivos, además de los casos a probar, tanto casos base como casos de esquina de la función
+%
+%  Si el archivo fue generado significativamente por IA (>50%%), incluya
+%  este encabezado tal como lo indica el programa del curso (sección 5).
+%  Si el aporte fue menor, bastará indicarlo en IA_MANIFEST.txt.
+
 clear;
 
 path_actual = fileparts(mfilename('fullpath'));
