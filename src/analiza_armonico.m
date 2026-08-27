@@ -4,8 +4,8 @@ function [Nk, oscilaciones] = analiza_armonico(k, N)
 %  EL5805 Procesamiento Digital de Señales — II Semestre 2026
 %
 %  Autores:
-%    Nombre 1 (carné)
-%    Nombre 2 (carné)
+%    Jose Bernardo Barquero Bonilla
+%    Mariano Mora Leon
 %
 %  Herramienta de IA generativa: <nombre y versión, p.ej. Claude Sonnet 4.6>
 %  Con guía de: <nombre del estudiante que dirigió el uso>
@@ -31,5 +31,25 @@ function [Nk, oscilaciones] = analiza_armonico(k, N)
 % Ver FR-1 y NFR-1 del enunciado.
 
 % --- Su implementación aquí ---
+
+  %Validaciones de las entradas
+  if ~(mod(k, 1) == 0 && k >= 0)
+    error("El valor de k debe ser un número entero mayor o igual a 0.");
+  endif
+
+  if ~(mod(N, 1) == 0 && N >= 1)
+    error("El valor de N debe ser un número entero mayor o igual a 1.");
+  endif
+
+  %Caso cuando k=0 (componente DC porque no tiene oscilaciones y se repite cada muestra)
+  if k == 0
+    Nk = 1;
+    oscilaciones = 0;
+    return;
+  endif
+
+  mcd_val = gcd(k, N);
+  Nk = N / mcd_val;
+  oscilaciones = k / mcd_val;
 
 end
