@@ -22,7 +22,7 @@
 % Ver FR-3, NFR-2 y CON-1 del enunciado.
 
 F0 = 200;   % frecuencia fundamental en Hz
-Fs = 22050; % frecuencia de muestreo en Hz
+Fs = 11025; % frecuencia de muestreo en Hz
 D  = 2;     % duración en segundos
 
 % Asegurarse de que el directorio de audio existe
@@ -56,7 +56,7 @@ audiowrite(path_final, y_normalizado.', Fs);
 
 % s2: suma de F0, 2*F0, 3*F0
 
-[t,y]=suma_armonicos(F0,[1, 2, 3],[1, 1, 1],Fs,D);
+[t,y]=suma_armonicos(F0,[1, 2, 3],[0.6, 0.3, 0.2],Fs,D);
 
 valor_pico = max(abs(y));
 
