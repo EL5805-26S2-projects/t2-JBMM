@@ -52,7 +52,7 @@ end
 
 path_final = fullfile(directorio_audio, 's1.wav');
 
-audiowrite(path_final, y_normalizado.', Fs);
+audiowrite(path_final, y_normalizado.', Fs, 'BitsPerSample', 16);
 
 % s2: suma de F0, 2*F0, 3*F0
 
@@ -68,7 +68,7 @@ end
 
 path_final = fullfile(directorio_audio, 's2.wav');
 
-audiowrite(path_final, y_normalizado.', Fs);
+audiowrite(path_final, y_normalizado.', Fs, 'BitsPerSample', 16);
 
 % s3: suma de 2*F0, 3*F0, 4*F0  (sin F0)
 
@@ -84,7 +84,7 @@ end
 
 path_final = fullfile(directorio_audio, 's3.wav');
 
-audiowrite(path_final, y_normalizado.', Fs);
+audiowrite(path_final, y_normalizado.', Fs, 'BitsPerSample', 16);
 
 % s4: componente en 2*F0 solamente
 
@@ -100,7 +100,7 @@ end
 
 path_final = fullfile(directorio_audio, 's4.wav');
 
-audiowrite(path_final, y_normalizado.', Fs);
+audiowrite(path_final, y_normalizado.', Fs, 'BitsPerSample', 16);
 
 % s5: suma de 2*F0, 3*F0, 4*F0 más ruido blanco de amplitud 0.05
 
@@ -121,4 +121,4 @@ end
 
 path_final = fullfile(directorio_audio, 's5.wav');
 
-audiowrite(path_final, y_normalizado.', Fs);
+audiowrite(path_final, y_normalizado.', Fs, 'BitsPerSample', 16);
