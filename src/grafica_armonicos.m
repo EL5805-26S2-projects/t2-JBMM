@@ -70,6 +70,4 @@ function grafica_armonicos(N, k, n, y_disc, t_cont, y_cont, ruta_pdf)
   % Liberar la retención de gráficos de estos ejes
   hold off;
 
-endfunction
-
 end
