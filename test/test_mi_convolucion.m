@@ -8,7 +8,7 @@
 %
 %  Herramienta de IA generativa: Gemini Notebook Gemini 3.5
 %  Con guía de: Jose Bernardo Barquero Bonilla
-%  Propósito: Se le solicitó a la IA la explicación de cómo funciona la convolución teóricamente, posterior a esto se le solicitó hacer una revisión del código realizado manualmente para mejorar las prácticas de programación y legebilidad del código
+%  Propósito: Se le solicitó ayuda a la IA en la creación de las pruebas y se verificaron de forma manual haciendo por aparte los casos propuestos para cada escenario
 %
 %  Si el archivo fue generado significativamente por IA (>50%%), incluya
 %  este encabezado tal como lo indica el programa del curso (sección 5).
@@ -40,32 +40,57 @@ catch e
     fprintf("[EXITO] Validación de borde capturada perfectamente.\n");
 end
 
+x_test =[1,2,3];
+h_test =[1,1];
 
-%% Verificación Numérica del Núcleo de Convolución
+% Verificación Numérica del Núcleo de Convolución
+% Prueba para borde 'zero'
 try
-    % Se define las señales pequeñas conocidas
-    % x =[1,2,3],  L = 3
-    % h =[1,1],     M = 2
-    % Resultado esperado analítico de x * h en modo 'full':
-    % y(1) = 1*1 = 1
-    % y(2) = 1*1 + 2*1 = 3
-    % y(3) = 2*1 + 3*1 = 5
-    % y(4) = 3*1 = 3
-    % Vector esperado: [1, 3, 5, 3] (Longitud: 3 + 2 - 1 = 4)
-
-    x_test =[1,2,3];
-    h_test =[1,1];
-    y_esperada =[1,3,5,3];
-
-    y_calculada = mi_convolucion(x_test, h_test, 'full', 'zero');
+    y_esp_zero =[1,3,5,3];
+    y_calc = mi_convolucion(x_test, h_test, 'full', 'zero');
 
     % Verificaciones estructurales y de contenido
-    assert(length(y_calculada) == 4);
-    assert(all(y_calculada == y_esperada));
+    assert(length(y_calc) == 4);
+    assert(all(y_calc == y_esp_zero));
 
-    fprintf("[EXITO] Cálculo numérico exacto en modo 'full' con borde 'zero'.\n");
+    fprintf("[EXITO] Borde 'zero' verificado con éxito.\n");
 catch e
-    fprintf("[ERROR] Error en el cálculo matemático: %s\n", e.message);
+    fprintf("[ERROR] Error en borde 'zero': %s\n", e.message);
+end
+
+% Prueba para borde 'replicate'
+try
+    y_esp_rep =[2, 3, 5, 6];
+    y_calc = mi_convolucion(x_test, h_test, 'full', 'replicate');
+
+    assert(length(y_calc) == 4);
+    assert(all(y_calc == y_esp_rep));
+    fprintf("[EXITO] Borde 'replicate' verificado con éxito.\n");
+catch e
+    fprintf("[ERROR] Error en borde 'replicate': %s\n", e.message);
+end
+
+% Prueba para borde 'reflect'
+try
+    y_esp_ref =[3, 3, 5, 5];
+    y_calc = mi_convolucion(x_test, h_test, 'full', 'reflect');
+
+    assert(length(y_calc) == 4);
+    assert(all(y_calc == y_esp_ref));
+    fprintf("[EXITO] Borde 'reflect' verificado con éxito.\n");
+catch e
+    fprintf("[ERROR] Error en borde 'reflect': %s\n", e.message);
+end
+
+try
+    y_esp_circ =[4, 3, 5, 4];
+    y_calc = mi_convolucion(x_test, h_test, 'full', 'circular');
+
+    assert(length(y_calc) == 4);
+    assert(all(y_calc == y_esp_circ));
+    fprintf("[EXITO] Borde 'circular' verificado con éxito.\n");
+catch e
+    fprintf("[ERROR] Error en borde 'circular': %s\n", e.message);
 end
 
 rmpath(ruta_src);

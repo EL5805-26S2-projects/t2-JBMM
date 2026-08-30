@@ -66,14 +66,44 @@ function y = mi_convolucion(x, h, modo, borde)
   % Ciclo externo recorre cada instante de la salida completa
   for n = 1:L_full
     % Ciclo interno recorre los elementos de la señal de entrada x
-    for k = 1:L
+    for k = 1:M
       % Ecuación matemática para indexar el filtro h: n - k + 1
-      idx_h = n - k + 1;
+      idx_x = n - k + 1;
 
-      % if de seguridad zero solo opera si el índice cae dentro de h
-      if (idx_h >= 1 && idx_h <= M)
-        y_full(n) = y_full(n) + x(k) * h(idx_h);
+      % Condición de frontera para la señal x
+      if (idx_x >= 1 && idx_x <= L)
+        valor_x=x(idx_x);
+      else
+        % Caso de los bordes si el índice se salió de las fronteras de la señal x
+        switch lower(borde)
+          case 'zero'
+            valor_x=0
+
+          case 'replicate'
+            if idx_x<1
+              valor_x = x(1); % Clonar el extremo izquierdo
+            else
+              valor_x = x(L); % Clonar el extremo derecho
+            end
+
+         case 'reflect'
+            if idx_x<1
+              idx_x = 2-idx_x;
+            else
+              idx_x = 2*L - idx_x;
+            end
+
+            % Protección por si h es muy larga
+            idx_x = max(1,min(L, idx_x));
+            valor_x = x(idx_x);
+
+         case 'circular'
+            idx_x = mod(idx_x-1, L)+1;
+            valor_x = x(idx_x);
+        end
       end
+
+      y_full(n) = y_full(n)+valor_x*h(k);
     end
   end
 
