@@ -97,6 +97,8 @@ catch e
     fprintf("[ERROR] Error en borde 'circular': %s\n", e.message);
 end
 
+
+
 fprintf("\nPRUEBA MODO 'same'\n");
 
 % Prueba para borde 'zero' con modo 'same'
@@ -212,6 +214,41 @@ catch e
   fprintf("[ERROR] Error en caso M > L: %s\n", e.message);
 end
 
+% Prueba de correctitud numérica
+% Disclaimer: Esta parte fue generada completamente por IA para poder ver si lo implementado cumple con el NFR-8
+% IA utilizada: Gemini 3.5
+% Supervisado por: Jose Barquero
+fprintf("\nEvaluando Correctitud Numérica frente a conv() nativa\n");
+
+try
+    % Generar señales aleatorias extensas para una prueba exigente
+    % Usar vectores con decimales para desafiar la precisión de punto flotante
+    randn('seed', 42); % Fijar la semilla para repetibilidad
+    x_rand = randn(1, 150); % Señal de entrada aleatoria de 150 muestras
+    h_rand = randn(1, 30);  % Filtro aleatorio de 30 muestras
+
+    % Calcular la referencia con la función nativa de Octave
+    y_ref = conv(x_rand, h_rand);
+
+    % Calcular el resultado con la función implementada
+    y_calc = mi_convolucion(x_rand, h_rand, 'full', 'zero');
+
+    % Aplicar la fórmula matemática de tolerancia del enunciado
+    % ||y - yref||_inf <= 10^-10 * ||x||_1
+    error_maximo = norm(y_calc - y_ref, Inf);
+    tolerancia_limite = 1e-10 * norm(x_rand, 1);
+
+    % Imprimir los valores intermedios para visualizarlos
+    fprintf("   > Error máximo detectado (||y - yref||_inf): %e\n", error_maximo);
+    fprintf("   > Tolerancia límite permitida (10^-10 * ||x||_1): %e\n", tolerancia_limite);
+
+    % Validación con assert
+    assert(error_maximo <= tolerancia_limite);
+    fprintf("[EXITO] Correctitud numérica verificada. El algoritmo es matemáticamente exacto.\n");
+
+catch e
+    fprintf("[ERROR] Falló la prueba de correctitud numérica: %s\n", e.message);
+end
 
 rmpath(ruta_src);
 
