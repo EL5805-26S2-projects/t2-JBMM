@@ -53,11 +53,11 @@ function y = mi_convolucion(x, h, modo, borde)
   % Validación de Parámetros de Texto ---
   if ~(strcmpi(modo, 'full') || strcmpi(modo, 'same') || strcmpi(modo, 'valid'))
     error("El modo especificado debe ser 'full', 'same' o 'valid'.");
-  endif
+  end
 
   if ~(strcmpi(borde, 'zero') || strcmpi(borde, 'replicate') || strcmpi(borde, 'reflect') || strcmpi(borde, 'circular'))
     error("El tipo de borde debe ser 'zero', 'replicate', 'reflect' o 'circular'.");
-  endif
+  end
 
   % Cálculo de la convolución completa con borde zero
   L_full = L + M - 1;
@@ -73,9 +73,9 @@ function y = mi_convolucion(x, h, modo, borde)
       % if de seguridad zero solo opera si el índice cae dentro de h
       if (idx_h >= 1 && idx_h <= M)
         y_full(n) = y_full(n) + x(k) * h(idx_h);
-      endif
-    endfor
-  endfor
+      end
+    end
+  end
 
   % Por el momento solo resuelve el modo full
   % Si piden otro modo retornará la completa temporalmente
