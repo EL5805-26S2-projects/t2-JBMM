@@ -43,14 +43,14 @@ end
 x_test =[1,2,3];
 h_test =[1,1];
 
-% Verificación Numérica del Núcleo de Convolución
-% Prueba para borde 'zero'
+% Verificación Numérica del Núcleo de Convolución (para todos los casos de bordes y modos posibles)
+% Prueba para borde 'zero' con modo 'full'
 try
     y_esp_zero =[1,3,5,3];
     y_calc = mi_convolucion(x_test, h_test, 'full', 'zero');
 
     % Verificaciones estructurales y de contenido
-    assert(length(y_calc) == 4);
+    assert(length(y_calc) == length(y_esp_zero));
     assert(all(y_calc == y_esp_zero));
 
     fprintf("[EXITO] Borde 'zero' verificado con éxito.\n");
@@ -58,35 +58,86 @@ catch e
     fprintf("[ERROR] Error en borde 'zero': %s\n", e.message);
 end
 
-% Prueba para borde 'replicate'
+% Prueba para borde 'replicate' con modo 'full'
 try
     y_esp_rep =[2, 3, 5, 6];
     y_calc = mi_convolucion(x_test, h_test, 'full', 'replicate');
 
-    assert(length(y_calc) == 4);
+    assert(length(y_calc) == length(y_esp_rep));
     assert(all(y_calc == y_esp_rep));
     fprintf("[EXITO] Borde 'replicate' verificado con éxito.\n");
 catch e
     fprintf("[ERROR] Error en borde 'replicate': %s\n", e.message);
 end
 
-% Prueba para borde 'reflect'
+% Prueba para borde 'reflect' con modo 'full'
 try
     y_esp_ref =[3, 3, 5, 5];
     y_calc = mi_convolucion(x_test, h_test, 'full', 'reflect');
 
-    assert(length(y_calc) == 4);
+    assert(length(y_calc) == length(y_esp_ref));
     assert(all(y_calc == y_esp_ref));
     fprintf("[EXITO] Borde 'reflect' verificado con éxito.\n");
 catch e
     fprintf("[ERROR] Error en borde 'reflect': %s\n", e.message);
 end
 
+% Prueba para borde 'circular' con modo 'full'
 try
     y_esp_circ =[4, 3, 5, 4];
     y_calc = mi_convolucion(x_test, h_test, 'full', 'circular');
 
-    assert(length(y_calc) == 4);
+    assert(length(y_calc) == length(y_esp_circ));
+    assert(all(y_calc == y_esp_circ));
+    fprintf("[EXITO] Borde 'circular' verificado con éxito.\n");
+catch e
+    fprintf("[ERROR] Error en borde 'circular': %s\n", e.message);
+end
+
+% Prueba para borde 'zero' con modo 'same'
+try
+    y_esp_zero =[3,5,3];
+    y_calc = mi_convolucion(x_test, h_test, 'same', 'zero');
+
+    % Verificaciones estructurales y de contenido
+    assert(length(y_calc) == length(y_esp_zero));
+    assert(all(y_calc == y_esp_zero));
+
+    fprintf("[EXITO] Borde 'zero' verificado con éxito.\n");
+catch e
+    fprintf("[ERROR] Error en borde 'zero': %s\n", e.message);
+end
+
+% Prueba para borde 'replicate' con modo 'same'
+try
+    y_esp_rep =[3, 5, 6];
+    y_calc = mi_convolucion(x_test, h_test, 'same', 'replicate');
+
+    assert(length(y_calc) == length(y_esp_rep));
+    assert(all(y_calc == y_esp_rep));
+    fprintf("[EXITO] Borde 'replicate' verificado con éxito.\n");
+catch e
+    fprintf("[ERROR] Error en borde 'replicate': %s\n", e.message);
+end
+
+% Prueba para borde 'reflect' con modo 'same'
+try
+    y_esp_ref =[3, 5, 5];
+    y_calc = mi_convolucion(x_test, h_test, 'same', 'reflect');
+
+    assert(length(y_calc) == length(y_esp_ref));
+    assert(all(y_calc == y_esp_ref));
+    fprintf("[EXITO] Borde 'reflect' verificado con éxito.\n");
+catch e
+    fprintf("[ERROR] Error en borde 'reflect': %s\n", e.message);
+end
+
+% Prueba para borde 'circular' con modo 'same'
+try
+    y_esp_circ =[3, 5, 4];
+    y_calc = mi_convolucion(x_test, h_test, 'same', 'circular');
+
+    assert(length(y_calc) == length(y_esp_circ));
     assert(all(y_calc == y_esp_circ));
     fprintf("[EXITO] Borde 'circular' verificado con éxito.\n");
 catch e

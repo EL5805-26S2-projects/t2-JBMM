@@ -107,9 +107,26 @@ function y = mi_convolucion(x, h, modo, borde)
     end
   end
 
-  % Por el momento solo resuelve el modo full
-  % Si piden otro modo retornará la completa temporalmente
-  y = y_full;
+  switch lower(modo)
+    case 'full'
+      y=y_full;
 
+    case 'same'
+      % Calcular el desfase central basado en la longitud de h (M)
+      offset = floor(M / 2);
+
+      % Preasignar espacio para L muestras exactas
+      y = zeros(1, L);
+
+      % Extraer secuencialmente los elementos de la zona central
+      for i = 1:L
+        y(i) = y_full(i + offset);
+      end
+
+  case 'valid'
+    %por el momento retorna lo mismo que full
+    y=y_full;
+
+  end
 
 end
