@@ -4,12 +4,12 @@ function Fp = frecuencia_percibida(F, Fs)
 %  EL5805 Procesamiento Digital de Señales — II Semestre 2026
 %
 %  Autores:
-%    Nombre 1 (carné)
-%    Nombre 2 (carné)
+%    Mariano Mora León
+%    Jose Barquero Bonilla 
 %
-%  Herramienta de IA generativa: <nombre y versión, p.ej. Claude Sonnet 4.6>
-%  Con guía de: <nombre del estudiante que dirigió el uso>
-%  Propósito: <qué se le pidió y qué se modificó manualmente>
+%  Herramienta de IA generativa: Gemini Flash 3.6
+%  Con guía de: Mariano Mora León
+%  Propósito: generar la función frecuencia_percibida para calcular la frecuencia percibida al muestrear una señal de frecuencia F a una tasa Fs, considerando casos borde y validaciones de entrada.
 %
 %  Si el archivo fue generado significativamente por IA (>50%%), incluya
 %  este encabezado tal como lo indica el programa del curso (sección 5).
