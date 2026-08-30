@@ -77,7 +77,7 @@ function y = mi_convolucion(x, h, modo, borde)
         % Caso de los bordes si el índice se salió de las fronteras de la señal x
         switch lower(borde)
           case 'zero'
-            valor_x=0
+            valor_x=0;
 
           case 'replicate'
             if idx_x<1
@@ -124,8 +124,19 @@ function y = mi_convolucion(x, h, modo, borde)
       end
 
   case 'valid'
-    %por el momento retorna lo mismo que full
-    y=y_full;
+      % Si el filtro es mas grande que la señal, la salida debe ser vacío
+      if M > L
+        y = [];
+      else
+        % Longitud matemática estándar: L - M + 1
+        L_valid = L - M + 1;
+        y = zeros(1, L_valid);
+
+        % Extraer el tramo donde h estuvo completamente dentro de x
+        for i = 1:L_valid
+          y(i) = y_full(i + M - 1);
+        end
+      end
 
   end
 
