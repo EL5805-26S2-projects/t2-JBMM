@@ -8,20 +8,24 @@
 
 ## Integrantes
 
-- Nombre A (carné):
-- Nombre B (carné):
+- Jose Bernardo Barquero Bonilla (2023150476)
+- Mariano Mora Leon (2023066684)
 
 ## Herramientas utilizadas
 
 | Herramienta | Versión/modelo | Propósito de uso |
 |-------------|----------------|-----------------|
-|             |                |                 |
+|      Gemini       |    3.5             |   Generacion de codigo /  Revision de sintaxis / buenas practicas de programacion / Cumplimiento de requisitos             |
+|      Claude       | Sonnet 5           | Generacion de codigo y pruebas unitarias | 
+|      Gemini       | Notebook 3.5       | Sintesis de la teoria relevante del curso | 
+|      ChatGPT      |  5.6               | Preguntas genericas / comandos de terminal | 
+|Opencode (agentico)| Big Pickle         | Auxiliar del repositorio, manejo de archivos, orientacion en el repositorio |
 
 ## Archivos generados significativamente por IA (>50% del contenido)
 
 | Archivo       | Herramienta | Quién guió | Qué se modificó manualmente |
 |---------------|-------------|------------|------------------------------|
-|               |             |            |                              |
+|Todos en /src y /test | Gemini,Claude, ChatGPT y Opencode | Ambos miembros           |  Encabezados, comentarios, correciones  a la matematica relevante, sintaxis de funciones |
 
 ## Integración de cada integrante en el ciclo de desarrollo
 
@@ -29,6 +33,15 @@
      los prompts, quién revisó y validó el código generado, quién
      ejecutó los tests, quién hizo las modificaciones finales, etc. -->
 
-Integrante A:
+Integrante A: Jose Bernardo Barquero Bonilla
+ - Prompts y codigo manualmente escrito de los ejercicios 1 y 4 
+ - Revision con TDD de ejercicios  1 y 4 
+ - Ejecucion de los tests para los ejercicios 1 y 4 
+ - Revision de codigo para los ejercicios 2 y 3 de Mariano con Pull Request + Review 
 
-Integrante B:
+Integrante B: Mariano Mora Leon 
+- Propmts de los ejercicios 2  y 3 
+- Revision con TDD de los ejercicios 2 y 3 
+- Ejecucion de los test para ejercicios 2 y 3, correciones en el ejercicio 2 segunTDD
+- Revision de codigo para los ejercicios 1 y 4 de Jose con Pull Request + Review 
+- Ajustes finales [hotfixes] previos a la entrega de revisiones menores 

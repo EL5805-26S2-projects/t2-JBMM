@@ -3,7 +3,7 @@
 # No cambiar los nombres de las claves.
 
 escala_psicoacustica:
-  nombre: null
+  nombre: mel
   formula: >
     Se usó la escala mel, que convierte un valor en Hz a una escala
     "mel" mediante mel(f) = 2595 * log10(1 + f/700). Para generar el
