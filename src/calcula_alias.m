@@ -1,4 +1,4 @@
-function [t_cont, x_orig, x_alias, n, x_n] = calcula_alias(F, Fs, D)
+function [t_cont, x_orig, n_disc, x_muestras, x_alias] = calcula_alias(F, Fs, D)
 %  Instituto Tecnológico de Costa Rica
 %  Escuela de Ingeniería Electrónica
 %  EL5805 Procesamiento Digital de Señales — II Semestre 2026
@@ -18,7 +18,7 @@ function [t_cont, x_orig, x_alias, n, x_n] = calcula_alias(F, Fs, D)
 % CALCULA_ALIAS  Vectores para la visualización del aliasing temporal
 %
 % Uso:
-%   [t_cont, x_orig, x_alias, n, x_n] = calcula_alias(F, Fs, D)
+%   [t_cont, x_orig, n_disc, x_muestras, x_alias] = calcula_alias(F, Fs, D)
 %
 % Entradas:
 %   F - frecuencia real del tono en Hz
@@ -63,15 +63,15 @@ function [t_cont, x_orig, x_alias, n, x_n] = calcula_alias(F, Fs, D)
     % 6. Generacion de muestras discretas a frecuencia Fs
     Ts = 1 / Fs;
     num_muestras = floor(D / Ts) + 1;
-    n = 0:(num_muestras - 1);
-    t_discreto = n * Ts;
+    n_disc = 0:(num_muestras - 1);
+    t_discreto = n_disc * Ts;
     
     % Filtrar muestras dentro del rango [0, D] por precision flotante
     indices_validos = t_discreto <= (D + 1e-12);
-    n = n(indices_validos);
+    n_disc = n_disc(indices_validos);
     t_discreto = t_discreto(indices_validos);
     
-    x_n = cos(2 * pi * F * t_discreto);
+    x_muestras = cos(2 * pi * F * t_discreto);
 end
 
 % --- Funciones Auxiliares (SRP: Responsabilidad Unica) ---
