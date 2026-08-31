@@ -4,23 +4,26 @@
 
 casos_borde:
   F_igual_0:
-    Fp_retornada: null
+    Fp_retornada: 0
     justificacion: >
-      Justifique su decisión.
+      F = 0 es una componente de DC, al no variar, despues del muestreo, la frecuencia percibida sigue siendo 0. Por lo tanto, la función debe retornar Fp = 0.
   F_igual_Fs_sobre_2:
-    Fp_retornada: null
+    Fp_retornada: Fs/2 
     justificacion: >
-      Justifique su decisión.
+      Es el caso borde de la frecuencia de Nyquist. La frecuencia percibida no puede superar Fs/2, si F es exactamente Fs/2, la función debe retornar Fp = Fs/2.
   F_igual_Fs:
-    Fp_retornada: null
+    Fp_retornada: 0
     justificacion: >
-      Justifique su decisión.
+      F = Fs la frecuencia coincide con la frecuencia de muestreo, la frecuencia percibida es 0 como si fuera una componente de DC. 
   otros:
     descripcion: >
-      Describa cualquier otro caso borde que haya identificado y cómo lo resolvió.
-
+      1. Tolerancia del punto flotante: Se define una tolerancia de 1e-6 para comparar valores de punto flotante, evitando errores debido a la precisión limitada y de redondeo. 
+      2. Validación de Fs estándar: Se valida que la frecuencia de muestreo Fs esté dentro de un conjunto de frecuencias estándar (11025, 22050, 32000, 44100, 48000 Hz). Si no lo está, se lanza un error.
 frecuencia_con_alias:
   metodo: >
-    Describa el método utilizado y por qué lo eligió.
+    Despejamos F  usando los puntos de plegado de Nyquist (k * FB) y la relación alias = F/r.
+    Esto da dos ecuaciones para los candidatos: F_neg = (k * FB) / (1 + 1/r) y F_pos = (k * FB) / (1 - 1/r).
+    Evaluamos los valores de k, filtramos los que cumplen F < FA/2, F > FB/2 y la tolerancia, y elegimos el menor F.
   caso_sin_solucion: >
-    Explique cómo detecta que no existe solución.
+    Ocurre si FA o FB no son frecuencias estándar, si no se cumple FA > FB o r > 1, o si ninguna F calculada
+    cumple todas las condiciones de alias y límites de Nyquist. En esos casos la función retorna NaN.
