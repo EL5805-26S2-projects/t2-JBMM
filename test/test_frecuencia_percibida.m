@@ -24,10 +24,10 @@ script_dir = fileparts(mfilename('fullpath'));
 addpath(fullfile(script_dir, '../src'));
 
 fprintf('=========================================================\n');
-fprintf('  Testbench: test_frecuencia_percibida (NFR-4 / CON-2)\n');
+fprintf('  Testbench: test_frecuencia_percibida (NFR-4)\n');
 fprintf('=========================================================\n\n');
 
-Fs_base = 11025; % Frecuencia estándar requerida
+Fs_base = 11025; % Frecuencia base de referencia
 Nyquist = Fs_base / 2; % 5512.5 Hz
 
 % Matriz de casos de prueba: {F, Fs, Esperado, Descripción}
@@ -54,10 +54,13 @@ tests = {
     {Fs_base + 100, Fs_base, 100, 'Fs + 100 Hz'},
     {2 * Fs_base - 100, Fs_base, 100, '2*Fs - 100 Hz'},
 
-    % --- Casos con otras Fs estándar permitidas [CON-2] ---
-    {1000, 22050, 1000, 'Fs = 22050 Hz (Válida)'},
-    {1000, 44100, 1000, 'Fs = 44100 Hz (Válida)'},
-    {1000, 48000, 1000, 'Fs = 48000 Hz (Válida)'}
+    % --- Casos con Fs arbitraria (cualquier frecuencia positiva) ---
+    {1000, 22050, 1000, 'Fs = 22050 Hz'},
+    {1000, 44100, 1000, 'Fs = 44100 Hz'},
+    {1000, 48000, 1000, 'Fs = 48000 Hz'},
+    {1000, 8000,  1000, 'Fs = 8000 Hz (no estándar, debe funcionar)'},
+    {7000, 8000,  1000, 'Aliasing con Fs = 8000 Hz (no estándar)'},
+    {1000, 5793,  1000, 'Fs = 5793 Hz (arbitraria)'}
 };
 
 exitos = 0;
@@ -95,16 +98,6 @@ end
 
 % --- Validación de Excepciones ---
 fprintf('--- Pruebas de Validación---\n');
-
-% Fs no estándar (debe fallar según CON-2)
-try
-    frecuencia_percibida(100, 8000);
-    fprintf('[FAIL] Test Error 1: No rechazó Fs no estándar (8000 Hz).\n\n');
-    fallos = fallos + 1;
-catch
-    fprintf('[PASS] Test Error 1: Rechazó correctamente Fs no estándar (8000 Hz).\n\n');
-    exitos = exitos + 1;
-end
 
 % F negativa
 try
