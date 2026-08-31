@@ -36,31 +36,23 @@ function Fp = frecuencia_percibida(F, Fs)
 % FRECUENCIA_PERCIBIDA Calcula la frecuencia percibida en [0, Fs/2]
     %
     % Requisitos contemplados:
-    %   [CON-2] Fs debe pertenecer al conjunto estándar {11025, 22050, 32000, 44100, 48000} Hz.
     %   [NFR-4] Manejo robusto de casos borde con tolerancia epsilon para imprecisiones
     %           de punto flotante.
 
-    % 1. Validación de Fs estándar [CON-2]
-    Fs_permitidas = [11025, 22050, 32000, 44100, 48000]; %Frecuencias estandares de muestreo
     tol = 1e-6; %Error de tolerancia para comparaciones de punto flotante
     
-    if ~any(abs(Fs - Fs_permitidas) < tol)
-        error('frecuencia_percibida:FsInvalida', ...
-              'Fs (%g Hz) no es una frecuencia de muestreo estándar permitida.', Fs);
-    end
-
-    % 2. Validación de F
+    % 1. Validación de F
     if F < 0
         error('frecuencia_percibida:FNegativa', 'F debe ser un real no negativo.');
     end
 
-    % 3. Manejo de valores extremadamente pequeños cercanos a cero [NFR-4] (ver decisiones_ej2.yaml)
+    % 2. Manejo de valores extremadamente pequeños cercanos a cero [NFR-4] (ver decisiones_ej2.yaml)
     if F < tol
         Fp = 0;
         return;
     end
 
-    % 4. Mapeo al intervalo [0, Fs) usando mod
+    % 3. Mapeo al intervalo [0, Fs) usando mod
     F_mod = mod(F, Fs);
 
     % Ajuste por precisión flotante cuando F es múltiplo exacto de Fs
@@ -68,7 +60,7 @@ function Fp = frecuencia_percibida(F, Fs)
         F_mod = 0;
     end
 
-    % 5. Plegado (folding) al rango [0, Fs/2]
+    % 4. Plegado (folding) al rango [0, Fs/2]
     Nyquist = Fs / 2;
     
     if abs(F_mod - Nyquist) < tol
