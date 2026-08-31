@@ -4,12 +4,12 @@ function h = filtro_gaussiano(M)
 %  EL5805 Procesamiento Digital de Señales — II Semestre 2026
 %
 %  Autores:
-%    Nombre 1 (carné)
-%    Nombre 2 (carné)
+%    Jose Bernardo Barquero Bonilla (2023150476)
+%    Mariano Mora Leon (2023066684)
 %
-%  Herramienta de IA generativa: <nombre y versión, p.ej. Claude Sonnet 4.6>
-%  Con guía de: <nombre del estudiante que dirigió el uso>
-%  Propósito: <qué se le pidió y qué se modificó manualmente>
+%  Herramienta de IA generativa: Gemini 3.5
+%  Con guía de: Jose Bernardo Barquero Bonilla
+%  Propósito: Se le solicitó a la IA revisar el código realizado para mejorar las buenas prácticas de programación y corregir problemas de sintáxis
 %
 %  Si el archivo fue generado significativamente por IA (>50%%), incluya
 %  este encabezado tal como lo indica el programa del curso (sección 5).
@@ -32,16 +32,29 @@ function h = filtro_gaussiano(M)
 %
 % Ver FR-17 del enunciado.
 
-if nargin < 1
-  M = 31;
-end
+  if nargin < 1
+    M = 31;
+  end
 
-% Verificar que M es impar
-if mod(M, 2) == 0
-  M = M + 1;
-  warning('filtro_gaussiano: M debe ser impar; se usará M=%d', M);
-end
+  % Verificar que M es impar
+  if mod(M, 2) == 0
+    M = M + 1;
+    warning('filtro_gaussiano: M debe ser impar; se usará M=%d', M);
+  end
 
-% --- Su implementación aquí ---
+  % --- Su implementación aquí ---
+
+  % Cálculo de sigma
+  sigma = (M+1)/6;
+
+  % Crear vector de índices
+  m = 1:M;
+
+  % Cálculo de h sin usar bucle for
+  % Se usa el punto (.) con exponencial (^) para que octave sepa que es para cada elemento de m
+  h = exp( -((m - (M + 1)/2).^2) / (2 * sigma^2) );
+
+  % Normalización
+  h = h/sum(h);
 
 end
