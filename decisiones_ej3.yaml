@@ -5,10 +5,24 @@
 escala_psicoacustica:
   nombre: null
   formula: >
-    Describa la función de conversión utilizada.
+    Se usó la escala mel, que convierte un valor en Hz a una escala
+    "mel" mediante mel(f) = 2595 * log10(1 + f/700). Para generar el
+    barrido, se calculó el valor mel correspondiente a Fmin y a Fmax,
+    se interpoló linealmente entre esos dos valores a lo largo del
+    tiempo, y luego se aplicó la fórmula inversa
+    f(mel) = 700 * (10^(mel/2595) - 1) para volver a obtener la
+    frecuencia instantánea en Hz. Así, aunque la frecuencia en Hz no
+    crece de forma lineal, el tono que percibe el oído sí cambia de
+    manera uniforme en el tiempo.
   referencia_bibliografica: >
-    Indique la fuente consultada.
+    Stevens, S. S., & Volkmann, J. (1940). The relation of pitch to
+    frequency: A revised scale. The American Journal of Psychology,
+    53(3), 329-353.
 
 continuidad_fase:
   metodo: >
-    Explique cómo garantizó la continuidad de fase.
+    se calculó la fase acumulando la frecuencia instantánea muestra a muestra con
+    la función cumsum: phi = (2*pi/Fs) * cumsum(Fi). Equivale a
+    integrar la frecuencia instantánea a lo largo del tiempo, lo que
+    garantiza que la fase avance de forma continua, sin saltos ni
+    chasquidos, incluso cuando la frecuencia cambia en cada instante.
