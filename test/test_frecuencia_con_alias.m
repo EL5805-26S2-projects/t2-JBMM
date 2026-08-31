@@ -107,19 +107,22 @@ function test_frecuencia_con_alias()
     end
 
     % ---------------------------------------------------------------------
-    % Test 5: Caso Imposible / Incompatible (Retorno NaN)
+    % Test 5: Caso con solución dentro de la banda fundamental
     % ---------------------------------------------------------------------
     total_tests = total_tests + 1;
-    fprintf('[Test %d] Caso sin solución dentro de la banda fundamental... ', total_tests);
+    fprintf('[Test %d] Caso con r grande (FA=22050, FB=11025, r=100.0)... ', total_tests);
     
     FA = 22050; FB = 11025; r = 100.0;
     F = frecuencia_con_alias(FA, FB, r);
     
-    if isnan(F)
-        fprintf('PASÓ (Retornó NaN correctamente)\n');
+    % Con [CON-2] removido, se acepta cualquier FA/FB y este caso SÍ tiene
+    % solución dentro de la banda fundamental (F < FA/2 y F > FB/2).
+    if ~isnan(F) && abs(F - 10915.841584) < 1e-2
+        fprintf('PASÓ (F = %.4f Hz)\n', F);
         passed_tests = passed_tests + 1;
     else
-        fprintf('FALLÓ (Esperado NaN, obtenido: %f)\n', F);
+        fprintf('FALLÓ (Obtenido: %s, Esperado: 10915.8416)\n', ...
+                mat2str(F));
     end
 
     % ---------------------------------------------------------------------

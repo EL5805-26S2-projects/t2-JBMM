@@ -68,11 +68,11 @@ else
 end
 
 % Invocación de calcula_alias exclusivamente para los vectores de la gráfica
-[t_cont, x_orig, x_alias, n, x_n] = calcula_alias(F, Fs, D_grafico);
+[t_cont, x_orig, n_disc, x_muestras, x_alias] = calcula_alias(F, Fs, D_grafico);
 
 % Escalamos a milisegundos (ms) para formatear limpiamente el eje horizontal
 t_cont_ms = t_cont * 1000;
-t_discreto_ms = (n / Fs) * 1000;
+t_discreto_ms = (n_disc / Fs) * 1000;
 
 try
     graphics_toolkit('gnuplot');
@@ -90,7 +90,7 @@ hold on;
 plot(t_cont_ms, x_alias, 'r--', 'LineWidth', 1.2);
 
 % Trazo 3: x_muestras frente a n/Fs en ms (stem)
-stem(t_discreto_ms, x_n, 'k', 'filled', 'LineWidth', 1.0, 'MarkerSize', 4);
+stem(t_discreto_ms, x_muestras, 'k', 'filled', 'LineWidth', 1.0, 'MarkerSize', 4);
 
 hold off;
 

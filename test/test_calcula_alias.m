@@ -41,13 +41,13 @@ for i = 1:length(tests)
     desc   = t_case{4};
 
     try
-        [t_cont, x_orig, x_alias, n, x_n] = calcula_alias(F_in, Fs_in, D_in);
+        [t_cont, x_orig, n_disc, x_muestras, x_alias] = calcula_alias(F_in, Fs_in, D_in);
 
         % Validacion 1: Verificacion de dimensiones y tipos
         assert(isvector(t_cont), 't_cont debe ser un vector.');
         assert(length(t_cont) == length(x_orig), 't_cont y x_orig deben tener la misma longitud.');
         assert(length(t_cont) == length(x_alias), 't_cont y x_alias deben tener la misma longitud.');
-        assert(length(n) == length(x_n), 'n y x_n deben tener la misma longitud.');
+        assert(length(n_disc) == length(x_muestras), 'n_disc y x_muestras deben tener la misma longitud.');
 
         % Validacion 2: Duracion cubierta
         assert(abs(t_cont(end) - D_in) < (t_cont(2) - t_cont(1)), 't_cont debe cubrir el intervalo D.');
@@ -59,13 +59,13 @@ for i = 1:length(tests)
 
         % Validacion 4: Puntos discretos coinciden con evaluacion continua en t = n*Ts
         Ts = 1 / Fs_in;
-        x_n_esperado = cos(2 * pi * F_in * (n * Ts));
-        diff_xn = max(abs(x_n - x_n_esperado));
-        assert(diff_xn < tol, 'x_n debe ser exactamente x(n*Ts).');
+        x_muestras_esperado = cos(2 * pi * F_in * (n_disc * Ts));
+        diff_xn = max(abs(x_muestras - x_muestras_esperado));
+        assert(diff_xn < tol, 'x_muestras debe ser exactamente x(n*Ts).');
 
         % Validacion 5: En los instantes de muestreo discretos, x_orig y x_alias coinciden
         % (Definicion fundamental de Alias)
-        t_discreto = n * Ts;
+        t_discreto = n_disc * Ts;
         x_orig_discreto = cos(2 * pi * F_in * t_discreto);
         Fp = frecuencia_percibida(F_in, Fs_in);
         x_alias_discreto = cos(2 * pi * Fp * t_discreto);
@@ -74,7 +74,7 @@ for i = 1:length(tests)
 
         fprintf('[PASS] Test %d: %s\n', i, desc);
         fprintf('       puntos_cont=%d | muestras_n=%d | resolution_factor=%.2f pts/sample\n\n', ...
-                length(t_cont), length(n), puntos_por_muestra);
+                length(t_cont), length(n_disc), puntos_por_muestra);
         exitos = exitos + 1;
 
     catch ME
@@ -97,14 +97,14 @@ catch
     exitos = exitos + 1;
 end
 
-% Test Fs no estandar (procedente de frecuencia_percibida)
+% Test Fs arbitraria (se acepta cualquier frecuencia de muestreo positiva)
 try
     calcula_alias(1000, 8000, 0.01);
-    fprintf('[FAIL] Test Error 2: No rechazo Fs no estandar.\n\n');
-    fallos = fallos + 1;
-catch
-    fprintf('[PASS] Test Error 2: Rechazo correctamente Fs no estandar.\n\n');
+    fprintf('[PASS] Test Error 2: Acepta correctamente Fs arbitraria (8000 Hz).\n\n');
     exitos = exitos + 1;
+catch
+    fprintf('[FAIL] Test Error 2: Rechazo inesperadamente Fs arbitraria (8000 Hz).\n\n');
+    fallos = fallos + 1;
 end
 
 fprintf('=========================================================\n');
