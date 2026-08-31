@@ -4,8 +4,8 @@ function [t, y] = chirp_perceptualmente_lineal(Fmin, Fmax, D, Fs)
 %  EL5805 Procesamiento Digital de Señales — II Semestre 2026
 %
 %  Autores:
-%    Nombre 1 (carné)
-%    Nombre 2 (carné)
+%    Mariano Mora León (2023066684)
+%    Jose Barquero Bonilla (2023150476)
 %
 %  Herramienta de IA generativa: <nombre y versión, p.ej. Claude Sonnet 4.6>
 %  Con guía de: <nombre del estudiante que dirigió el uso>

@@ -3,8 +3,8 @@
 %  EL5805 Procesamiento Digital de Señales — II Semestre 2026
 %
 %  Autores:
-%    Mariano Mora León
-%    Jose Barquero Bonilla
+%    Mariano Mora León (2023066684)
+%    Jose Barquero Bonilla (2023150476)
 %
 %  Archivo: test/test_frecuencia_con_alias.m
 %  Propósito: Pruebas unitarias basadas en TDD para la función frecuencia_con_alias.m.

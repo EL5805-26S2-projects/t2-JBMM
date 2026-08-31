@@ -3,8 +3,8 @@
 %  EL5805 Procesamiento Digital de Señales — II Semestre 2026
 %
 %  Autores:
-%    Jose Bernardo Barquero Bonilla
-%    Mariano Mora Leon
+%    Jose Bernardo Barquero Bonilla (2023150476)
+%    Mariano Mora Leon (2023066684)
 %
 %  Herramienta de IA generativa: Gemini 3.5
 %  Con guía de: Jose Bernardo Barquero Bonilla

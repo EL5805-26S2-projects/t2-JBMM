@@ -4,8 +4,8 @@ function Fp = frecuencia_percibida(F, Fs)
 %  EL5805 Procesamiento Digital de Señales — II Semestre 2026
 %
 %  Autores:
-%    Mariano Mora León
-%    Jose Barquero Bonilla 
+%    Mariano Mora León (2023066684)
+%    Jose Barquero Bonilla (2023150476)
 %
 %  Herramienta de IA generativa: Gemini Flash 3.6
 %  Con guía de: Mariano Mora León

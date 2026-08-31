@@ -4,8 +4,8 @@ function [t_cont, x_orig, n_disc, x_muestras, x_alias] = calcula_alias(F, Fs, D)
 %  EL5805 Procesamiento Digital de Señales — II Semestre 2026
 %
 %  Autores:
-%    Mariano Mora León
-%    Jose Barquero Bonilla 
+%    Mariano Mora León (2023066684)
+%    Jose Barquero Bonilla (2023150476)
 %
 %  Herramienta de IA generativa: Gemini Flash 3.6 
 %  Con guía de: Mariano Mora León

@@ -1,3 +1,11 @@
+%  Instituto Tecnológico de Costa Rica
+%  Escuela de Ingeniería Electrónica
+%  EL5805 Procesamiento Digital de Señales — II Semestre 2026
+%
+%  Autores:
+%    Mariano Mora León (2023066684)
+%    Jose Barquero Bonilla (2023150476)
+%
 % test/test_calcula_alias.m
 clear; clc;
 

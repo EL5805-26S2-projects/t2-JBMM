@@ -3,8 +3,8 @@
 %  EL5805 Procesamiento Digital de Señales — II Semestre 2026
 %
 %  Autores:
-%    Mariano Mora León
-%    Jose Barquero Bonilla
+%    Mariano Mora León (2023066684)
+%    Jose Barquero Bonilla (2023150476)
 %
 %  Herramienta de IA generativa: Gemini Flash 3.6 - Codigo Base (halucino la duracion de los archivos de audio)
 %  Correción de IA generativa con Copilot para resolver el problema de duración de los archivos de audio. 
