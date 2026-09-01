@@ -4,13 +4,18 @@
 
 chirp_triangular:
   descripcion: >
-    Describa lo que escuchó.
+    Se escucha una señal que sube y baja la frecuencia entre dos frecuencias extremas. 
 
 chirp_perceptualmente_lineal:
   descripcion: >
-    Describa lo que escuchó.
+    Se percibe una señal que sigue aumentando de frecuencia de manera lineal durante el tiempo que dura el audio. 
 
 comparacion:
   diferencia_principal: >
-    Describa la diferencia perceptual entre los dos chirps y explique
-    a qué la atribuye.
+   Se le atribuye la diferencia perceptual a la escala psicoacústica. 
+   El oído humano no percibe los cambios de frecuencia de manera lineal, 
+   sino que percibe los cambios de frecuencia de manera logarítmica.
+   Entonces el triangular se percibe así porque el oído nota los cambios entre frecuencias 
+   bajas de forma pronunciada. En cambio, el perceptualmente lineal se escucha así debido 
+   a que imita la respuesta logarítmica del oído humano, por lo que el oído percibe los 
+   cambios de forma suave incluso al aumentar la frecuencia. 

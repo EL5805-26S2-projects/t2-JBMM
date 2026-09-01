@@ -1,0 +1,21 @@
+# Generado automáticamente por comparar_nativas.m
+M_filtro: 64
+resultados:
+  - L:         1000
+    t_miconv:  0.316822
+    t_conv:    0.000285
+    t_midiff:  0.010748
+    t_filter:  0.000017
+    err_max:   1.67e-16
+  - L:         10000
+    t_miconv:  2.914442
+    t_conv:    0.000249
+    t_midiff:  0.105503
+    t_filter:  0.000062
+    err_max:   2.22e-16
+  - L:         100000
+    t_miconv:  29.032848
+    t_conv:    0.001552
+    t_midiff:  1.117481
+    t_filter:  0.000820
+    err_max:   2.22e-16

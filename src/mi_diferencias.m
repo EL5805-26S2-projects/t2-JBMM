@@ -4,12 +4,12 @@ function y = mi_diferencias(b, a, x)
 %  EL5805 Procesamiento Digital de Señales — II Semestre 2026
 %
 %  Autores:
-%    Nombre 1 (carné)
-%    Nombre 2 (carné)
+%    Jose Bernardo Barquero Bonilla (2023150476)
+%    Mariano Mora Leon (2023066684)
 %
-%  Herramienta de IA generativa: <nombre y versión, p.ej. Claude Sonnet 4.6>
-%  Con guía de: <nombre del estudiante que dirigió el uso>
-%  Propósito: <qué se le pidió y qué se modificó manualmente>
+%  Herramienta de IA generativa: Gemini Notebook Gemini 3.5
+%  Con guía de: Jose Bernardo Barquero Bonilla
+%  Propósito: Se utilizó la IA para tener un mayor entendimiento teórico de la ecuación de diferencias, además de que se utilizó para la revisión del código que se realizó de forma manual para mejorar las prácticas de programación y errores de sintáxis
 %
 %  Si el archivo fue generado significativamente por IA (>50%%), incluya
 %  este encabezado tal como lo indica el programa del curso (sección 5).
@@ -36,18 +36,46 @@ function y = mi_diferencias(b, a, x)
 % No invocar filter, filtfilt ni fftfilt internamente.
 % Ver FR-19 del enunciado.
 
-% Normalizar por a(1)
-a = a(:)' / a(1);
-b = b(:)' / a(1);
+  if ~(a(1)!=0)
+    error("Para resolver la ecuación de diferencias, el coeficiente a_1 debe ser diferente de cero");
+  end
 
-L  = length(x);
-Nb = length(b);
-Na = length(a);
+  % Normalizar por a(1)
+  a = a(:)' / a(1);
+  b = b(:)' / a(1);
 
-y = zeros(1, L);
+  L  = length(x);
+  Nb = length(b);
+  Na = length(a);
 
-% --- Su implementación aquí ---
-% Sugerencia: un bucle sobre n=1:L que calcula y(n) a partir de
-% b(k)*x(n-k+1) y a(k)*y(n-k+1), con verificación de índices >= 1.
+  y = zeros(1, L);
+
+  % --- Su implementación aquí ---
+  % Sugerencia: un bucle sobre n=1:L que calcula y(n) a partir de
+  % b(k)*x(n-k+1) y a(k)*y(n-k+1), con verificación de índices >= 1.
+
+  % Ciclo para el cálculo de y(n)
+  for n=1:L
+
+    %Inicialización de las sumatorias
+    sum_b = 0;
+    sum_a = 0;
+
+    %Ciclo que depende de muestras anteriores de la señal de entrada
+    %Se usa min para evitar índices negativos en la señal x
+    for k=1:min(n,Nb)
+      sum_b = sum_b + b(k)*x(n-k+1);
+    end
+
+    %Se usa min para evitar índices negativos en la señal x
+    %Empieza en k=2 porque ya se usó a_0 en la normalización de los coeficientes
+    for k=2:min(n,Na)
+      sum_a = sum_a + a(k)*y(n-k+1);
+    end
+
+    % Ecuación de diferencias
+    y(n) = -sum_a + sum_b;
+
+  end
 
 end

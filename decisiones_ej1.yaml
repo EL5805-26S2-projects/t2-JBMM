@@ -3,13 +3,13 @@
 # No cambiar los nombres de las claves.
 
 k0:
-  valor_Nk_retornado: null
-  valor_osc_retornado: null
+  valor_Nk_retornado: 1
+  valor_osc_retornado: 0
   justificacion: >
-    Justifique su decisión.
+    Cuando el índice k es igual a 0, la señal se convierte en una señal de corriente continua (DC). Esto debido a que para una señal en su forma exponencial compleja a la hora de tener un valor de k=0 su valor sería igual a 1, además de que el periodo fundamental es el menor entero positivo, es por ello que el menor número entero positivo que cumple esta igual de la exponencial compleja es Nk=1. Otra justificación puede ser para evitar indeterminaciones (división por cero), ya que en el caso del tiempo continuo, el periodo fundamental de una señal constante se considera infinito, sin embargo si esta lógica se desea implementar para tener un periodo infinito, se provocaría desbordamientos de memoria, errores por infinitos o divisiones por cero en otras funciones 
 
 otras_decisiones:
   - decision: >
-      Describa la decisión de diseño tomada.
+      Uso del máximo común divisor (gcd) para el cálculo de Nk y oscilaciones
     criterio: >
-      Explique por qué tomó esa decisión.
+      Se hizo uso del máximo común divisor para el cálculo de Nk y oscilaciones porque el periodo fundamental Nk se define como la mínima cantidad entera de muestras que necesita la senal para repetir su patrón de valores. Ademas de que usando la definicion de frecuencia con la fracción k/N, para no dar vueltas redundantes en el círculo unitario, se usa el máximo común divisor para eliminar esta redundancia

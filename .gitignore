@@ -1,0 +1,10 @@
+# .gitignore - Archivo que le indica a git qué archivos ignorar al momento de hacer commit
+# Tarea 2 · EL5805 · II Semestre 2026
+# Instituto Tecnológico de Costa Rica · Escuela de Ingeniería Electrónica
+# Estudiantes:
+# Jose Bernardo Barquero Bonilla (2023150476)
+# Mariano Mora Leon (2023066684)
+# Se utilizó IA para generar este gitignore, pero fue revisado por los estudiantes
+
+audio/
+fig/

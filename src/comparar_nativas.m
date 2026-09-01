@@ -3,8 +3,8 @@
 %  EL5805 Procesamiento Digital de Señales — II Semestre 2026
 %
 %  Autores:
-%    Nombre 1 (carné)
-%    Nombre 2 (carné)
+%    Jose Bernardo Barquero Bonilla (2023150476)
+%    Mariano Mora Leon (2023066684)
 %
 %  Herramienta de IA generativa: <nombre y versión, p.ej. Claude Sonnet 4.6>
 %  Con guía de: <nombre del estudiante que dirigió el uso>

@@ -91,7 +91,7 @@ end
 
 % T6: calcula_alias
 try
-  [t_c, x_o, n_d, x_m, x_a] = calcula_alias(3500, 44100, 8000);
+  [t_c, x_o, n_d, x_m, x_a] = calcula_alias(3500, 44100, 100);
   assert(length(t_c) == length(x_o), '%s', ...
     'calcula_alias: t_cont y x_orig deben tener la misma longitud');
   assert(length(n_d) == length(x_m), '%s', ...
